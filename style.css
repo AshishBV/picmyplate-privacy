@@ -1,194 +1,269 @@
-/* Shared styling for the public legal pages.
-   Self-contained: no fonts, scripts or images are fetched, so the pages load on
-   a bad connection and cannot leak a visit to a third party. That constraint is
-   why the display face below is Georgia rather than something from a CDN - it
-   is on every machine that will read this, and it costs nothing.
+/* Shared styling for every page on picmyplate.app except the home page:
+   privacy.html, terms.html, delete-account.html, get/ and confirmed/.
 
-   Light only, deliberately. The palette follows the app (sand canvas, navy
-   text, coral accent) so someone arriving from the Play listing sees the same
-   product. The dark-mode block that used to be here inverted all of that and
-   made a legal page look like a terminal. */
+   THE LOOK IS THE HOME PAGE'S (owner, 8 Dec 2026: "wherever we have website
+   opening, i think it is better to go with how our current website is
+   looking"). Colours, type and shapes are copied from the AI Studio kit the
+   home page is built from (src/index.css, HeroSection, GetAppButton and the
+   closing block of InActionSection): sand canvas, cocoa ink, the
+   brown-and-orange PicMyPlate wordmark, white cards with big rounded corners
+   and a soft shadow, and the cocoa footer. Change them there and here
+   together - this file is the second copy.
+
+   Self-contained, as before: the home page fetches Figtree from Google Fonts,
+   these pages carry their own copy in /fonts/ (legal/fonts/ in the app repo),
+   so they make no request to another site. That matters most on confirmed/,
+   which can arrive with a sign-in token in its address.
+
+   Light only, deliberately; color-scheme below stops "force dark mode" from
+   inverting it. */
+
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Figtree-Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Figtree-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('/fonts/Figtree-Black.ttf') format('truetype');
+}
+
 :root {
-  /* Declared, so a browser with "force dark mode" on does not invert a page
-     that has been deliberately designed light. Without this the user's own
-     screenshot came back dark. */
   color-scheme: light;
 
-  --bg: #f2ede4;        /* sand, a shade deeper than the sheet sits on */
-  --sheet: #fffdfa;     /* the page itself - warm white, not clinical */
-  --text: #23253a;
-  --muted: #6b6e82;
-  --line: #ece5da;
-  --accent: #f4581b;
-  --accent-soft: #fdf1ea;
+  --sand: #F7F4EE;
+  --ink: #3E1B15;
+  --ink-2: #6B665F;
+  --orange: #F4581B;
+  --orange-ink: #C4400B;
+  --peach: #FDEBE0;
+  --cocoa: #3E1B15;
+  --cream: #F7F4EE;
+  --cream-2: #E9D9CF;
+  --line: rgba(62, 27, 21, 0.10);
+  --card-shadow: 0 30px 80px rgba(62, 27, 21, 0.08), 0 2px 10px rgba(62, 27, 21, 0.04);
 }
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--sand); }
 
 body {
   margin: 0;
-  padding: 0 16px 72px;
-  background: var(--bg);
-  color: var(--text);
-  font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sand);
+  color: var(--ink);
+  font: 500 17px/1.7 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
+::selection { background: var(--peach); color: var(--orange-ink); }
 
-/* The three landmarks stack into one continuous sheet.
-   Bordered rather than shadowed: a shadow on each of three stacked elements
-   shows its seams down both sides, which is worse than no shadow at all. */
-body > header,
-body > main,
-body > footer {
-  max-width: 760px;
-  margin: 0 auto;
-  background: var(--sheet);
-  border-left: 1px solid var(--line);
-  border-right: 1px solid var(--line);
-  padding-left: clamp(20px, 5vw, 56px);
-  padding-right: clamp(20px, 5vw, 56px);
-}
+/* ── Masthead: wordmark, title, date ─────────────────────────────────────── */
 
 body > header {
-  margin-top: clamp(24px, 6vw, 56px);
-  padding-top: clamp(32px, 6vw, 52px);
-  padding-bottom: 28px;
-  border-top: 1px solid var(--line);
-  border-radius: 18px 18px 0 0;
-  /* One hairline of colour at the very top. The whole page is quiet, so this is
-     the only thing that has to say which product it belongs to. */
-  box-shadow: inset 0 4px 0 0 var(--accent);
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: max(26px, env(safe-area-inset-top)) 20px clamp(28px, 5vw, 44px);
+  text-align: center;
 }
 
-body > footer {
-  padding-top: 24px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0 0 18px 18px;
-  color: var(--muted);
-  font-size: 14.5px;
-}
-
-body > main { padding-bottom: 8px; }
-
-/* ── Masthead ─────────────────────────────────────────────────────────────── */
-
+/* The home page's wordmark: Pic and Plate in brown, My in orange. */
 .brand {
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 14px;
+  margin: 0 0 clamp(26px, 5vw, 40px);
+  font-weight: 900;
+  font-size: clamp(32px, 8.5vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
 }
+.brand a { color: inherit; text-decoration: none; }
+.brand span,
+h1 {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(180deg, #6A3326 0%, #3E1B15 100%);
+}
+.brand .my { background-image: linear-gradient(180deg, #FFA23A 0%, #F4581B 100%); }
+/* The gradient is clipped to the text box; the e's overhang needs room. */
+.brand .plate { display: inline-block; padding-right: 0.16em; margin-right: -0.16em; }
 
 h1 {
-  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  font-size: clamp(30px, 6vw, 40px);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.4px;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
+  font-weight: 900;
+  font-size: clamp(34px, 8.6vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .updated {
-  color: var(--muted);
-  font-size: 15px;
   margin: 0;
+  color: var(--ink-2);
+  font-size: 15.5px;
 }
 
-/* ── Body copy ────────────────────────────────────────────────────────────── */
+/* ── The document: one white card ────────────────────────────────────────── */
+
+body > main {
+  width: calc(100% - 24px);
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 56px) clamp(20px, 6vw, 64px) clamp(28px, 5vw, 52px);
+  background: #fff;
+  border-radius: 32px;
+  box-shadow: var(--card-shadow);
+}
 
 h2 {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.2px;
   margin: 44px 0 12px;
-  padding-top: 20px;
+  padding-top: 32px;
   border-top: 1px solid var(--line);
+  font-size: clamp(21px, 5vw, 25px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
-/* The first section sits right under the masthead rule, so it does not need a
-   second one immediately above it. */
-main > h2:first-child { border-top: 0; padding-top: 0; margin-top: 30px; }
+/* A section right at the top of the card needs no rule above it. */
+main > h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 
-h3 { font-size: 16.5px; font-weight: 700; margin: 26px 0 6px; }
+h3 { margin: 26px 0 6px; font-size: 17.5px; font-weight: 700; line-height: 1.4; }
 
 p { margin: 0 0 14px; }
-ul, ol { padding-left: 22px; margin: 0 0 14px; }
-li { margin: 7px 0; }
-li::marker { color: var(--accent); }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 8px 0; padding-left: 4px; }
+li::marker { color: var(--orange); font-weight: 700; }
 
 strong { font-weight: 700; }
 
 a {
-  color: var(--accent);
+  color: var(--orange-ink);
+  text-decoration-color: rgba(196, 64, 11, 0.35);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
-a:hover { color: #d1420c; }
+a:hover { text-decoration-color: currentColor; }
 
-/* ── Callouts ─────────────────────────────────────────────────────────────── */
+/* ── Callouts ────────────────────────────────────────────────────────────── */
 
 .note {
-  background: var(--accent-soft);
-  border: 1px solid #f6ded1;
-  border-left: 3px solid var(--accent);
-  border-radius: 12px;
-  padding: 16px 18px;
-  margin: 22px 0;
+  margin: 24px 0;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: var(--peach);
 }
 .note p { margin: 0; }
 .note p + p { margin-top: 10px; }
 
-/* ── Tables ───────────────────────────────────────────────────────────────── */
+/* ── Tables ──────────────────────────────────────────────────────────────── */
 
-.wrap { overflow-x: auto; margin: 18px 0; }
+.wrap { overflow-x: auto; margin: 20px 0; }
 table {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 15.5px;
+  border-collapse: separate;
+  border-spacing: 0;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 18px;
   overflow: hidden;
+  font-size: 15.5px;
+  line-height: 1.55;
 }
 th, td {
-  text-align: left;
   padding: 12px 14px;
   border-bottom: 1px solid var(--line);
+  text-align: left;
   vertical-align: top;
 }
 th {
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  background: var(--sand);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
-  background: #faf6f0;
 }
 tr:last-child td { border-bottom: 0; }
 
-/* ── Footer ───────────────────────────────────────────────────────────────── */
-
-footer a {
-  margin-right: 20px;
-  color: var(--muted);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 2px;
+/* On a phone three columns squeeze to a word or two a line, and the last one
+   ran off the card anyway. Give them room and let the box scroll sideways. */
+@media (max-width: 639px) {
+  table { min-width: 540px; font-size: 15px; }
+  .wrap { margin-right: -8px; padding-right: 8px; }
 }
-footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-/* ── Print ────────────────────────────────────────────────────────────────── */
-/* A privacy policy gets printed and filed more often than most pages. Without
-   this it prints the sand background across every sheet. */
+/* ── Footer: the home page's cocoa closing block ─────────────────────────── */
+
+body > footer {
+  margin-top: auto;
+  padding: 40px 20px max(34px, env(safe-area-inset-bottom));
+  border-radius: 40px 40px 0 0;
+  background: var(--cocoa);
+  color: var(--cream-2);
+  text-align: center;
+  font-size: 15px;
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.12);
+}
+/* Footers sit a fixed gap below the card; margin-top: auto above only pins a
+   short page's footer to the bottom of the screen. */
+body > main { margin-bottom: clamp(40px, 8vw, 72px); }
+
+footer .icon {
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border-radius: 13px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+footer a {
+  display: inline-block;
+  margin: 4px 12px;
+  color: var(--cream-2);
+  text-decoration: none;
+}
+footer a:hover { color: #fff; }
+
+@media (min-width: 640px) {
+  body > main { width: calc(100% - 48px); border-radius: 40px; }
+  body > footer { border-radius: 50px 50px 0 0; padding-top: 52px; }
+}
+
+/* ── Print ───────────────────────────────────────────────────────────────── */
+/* A privacy policy gets printed and filed more often than most pages. Browsers
+   drop backgrounds when printing, and gradient text is drawn BY its
+   background, so it would print as nothing: print it in plain ink. */
 @media print {
-  body { background: #fff; padding: 0; }
+  body { display: block; background: #fff; }
   body > header, body > main, body > footer {
-    border: 0; border-radius: 0; max-width: none; padding: 0;
-    box-shadow: none;
+    max-width: none; width: auto; margin: 0; padding: 0;
+    border-radius: 0; box-shadow: none; background: none;
   }
-  a { color: var(--text); }
+  .brand span, h1 {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ink);
+  }
+  body > footer { color: var(--ink); text-align: left; padding-top: 24px; }
+  footer a { color: var(--ink); margin: 0 20px 0 0; }
+  footer .icon { display: none; }
+  a { color: var(--ink); }
   h2 { break-after: avoid; }
 }

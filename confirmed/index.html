@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F7F4EE">
 <title>Email confirmed · PicMyPlate</title>
 <meta name="description" content="Your PicMyPlate email address is confirmed. Go back to the app and sign in.">
+<link rel="icon" type="image/png" href="/images/brand/favicon-64.png">
 <!-- WHERE THE "CONFIRM YOUR EMAIL" LINK LANDS.
      Supabase confirms the address first and then sends the browser here
      (config.emailConfirmedUrl in the app). Before this page existed the
@@ -14,38 +17,217 @@
      confirmation that had in fact worked.
 
      The address bar can arrive carrying a sign-in token in its #fragment. It
-     is never read beyond the error fields, never sent anywhere (this page makes
-     no requests at all), and is wiped from the address bar before anything is
-     shown, so a screenshot or a shared link cannot carry it. -->
-<link rel="stylesheet" href="../style.css">
+     is never read beyond the error fields, never sent anywhere, and is wiped
+     from the address bar before anything is shown, so a screenshot or a
+     shared link cannot carry it. The page's only requests are its stylesheet,
+     font and pictures, all on picmyplate.app itself: nothing goes to another
+     site, and a #fragment is never part of any request.
+
+     LOOK (8 Dec 2026, owner): the home page's, through the shared /style.css
+     (legal/style.css) that every page but the home page uses. Below is only what this page has
+     and the others do not: the bowl, the badge, the two steps and the Open
+     PicMyPlate pill. Phone first: most people open this from their mail app. -->
+<link rel="stylesheet" href="/style.css">
 <style>
+  body > header { padding-bottom: 0; }
+  .brand { margin-bottom: 4px; }
+
+  /* The home page's bowl, with its soft glow, sitting on the card's top edge. */
+  .bowl {
+    position: relative;
+    z-index: 2;
+    width: min(50vw, 250px);
+    margin: 0 auto -44px;
+  }
+  .bowl::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 125%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 162, 58, 0.30), rgba(255, 162, 58, 0) 70%);
+    pointer-events: none;
+  }
+  .bowl img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 16px 22px rgba(62, 27, 21, 0.22));
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  body > main {
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    padding: 54px 22px 26px;
+    text-align: center;
+  }
+
+  /* The badge sits after #expired in the page so it can hide itself when the
+     link has failed (the script only switches #ok and #expired), and is drawn
+     first by order. */
+  .badge {
+    order: -1;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 14px 6px 7px;
+    border-radius: 999px;
+    background: var(--peach);
+    color: var(--orange-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .badge .tick {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(123deg, #FFA23A 0%, #F4581B 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+  #expired.on ~ .badge { display: none; }
+
+  main h1 {
+    margin: 16px 0 0;
+    font-size: clamp(31px, 8.4vw, 42px);
+  }
+  .lede {
+    margin: 10px 0 0;
+    color: var(--ink-2);
+    font-size: 18px;
+  }
+
   .state { display: none; }
   .state.on { display: block; }
-  .open {
-    display: inline-block;
-    margin: 8px 0 18px;
-    padding: 14px 26px;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
-    font-weight: 800;
-    text-decoration: none;
+
+  .steps {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 6px 18px;
+    border-radius: 22px;
+    background: var(--sand);
+    text-align: left;
   }
-  .open:hover { color: #fff; background: #d1420c; }
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0;
+    padding: 13px 0;
+    font-size: 16.5px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .steps li + li { border-top: 1px solid var(--line); }
+  .steps .n {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -2px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(62, 27, 21, 0.08);
+    color: var(--orange-ink);
+    font-size: 14px;
+    font-weight: 900;
+  }
+
+  .note {
+    margin: 24px 0 0;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .note p + p { margin-top: 8px; }
+
   .android-only { display: none; }
   .android .android-only { display: block; }
+
+  /* The home page's Get the app pill. */
+  .open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 340px;
+    margin: 24px auto 0;
+    padding: 16px 28px;
+    border-radius: 999px;
+    background: linear-gradient(123deg, #FFA23A 0%, #FF8A3D 45%, #F4581B 100%);
+    box-shadow: 0 10px 28px rgba(244, 88, 27, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    outline: 2px solid rgba(255, 255, 255, 0.9);
+    outline-offset: -3px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .open:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(244, 88, 27, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+  .open:active { transform: scale(0.98); }
+
+  .help {
+    margin: 22px 0 0;
+    color: var(--ink-2);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .help a { font-weight: 700; text-decoration: none; }
+  .help a:hover { text-decoration: underline; }
+
+  @media (min-width: 640px) {
+    body > main { padding: 62px 44px 32px; }
+    .bowl { margin-bottom: -48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .open { transition: none; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <p class="brand">PicMyPlate</p>
-  <h1 id="title">Email confirmed</h1>
-  <p class="updated" id="lede">Your account is ready.</p>
+  <p class="brand"><a href="/"><span>Pic</span><span class="my">My</span><span class="plate">Plate</span></a></p>
+  <div class="bowl">
+    <img src="/images/art/hero-bowl.webp" alt="" width="1100" height="1005" decoding="async">
+  </div>
 </header>
 
 <main>
+  <h1 id="title">Your email is confirmed</h1>
+  <p class="lede" id="lede">Your account is ready.</p>
+
   <div class="state on" id="ok">
-    <p>Go back to PicMyPlate and sign in with the email and password you just used.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Open the <strong>PicMyPlate</strong> app.</span></li>
+      <li><span class="n">2</span><span>Sign in with the email and password you just used.</span></li>
+    </ol>
   </div>
 
   <div class="state" id="expired">
@@ -55,16 +237,19 @@
     </div>
   </div>
 
+  <p class="badge"><span class="tick" aria-hidden="true">&#10003;</span>All set</p>
+
   <div class="android-only">
-    <p><a class="open" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=app.picmyplate;end">Open PicMyPlate</a></p>
+    <a class="open" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=app.picmyplate;end">Open PicMyPlate</a>
   </div>
 
-  <p>Trouble signing in? Write to <a href="mailto:support@picmyplate.app">support@picmyplate.app</a>.</p>
+  <p class="help">Trouble signing in? Write to <a href="mailto:support@picmyplate.app">support@picmyplate.app</a>.</p>
 </main>
 
 <footer>
-  <a href="../privacy.html">Privacy</a>
-  <a href="../terms.html">Terms</a>
+  <img class="icon" src="/images/brand/icon-512.png" alt="" width="52" height="52" loading="lazy">
+  <a href="/privacy.html">Privacy</a>
+  <a href="/terms.html">Terms</a>
 </footer>
 
 <script>
