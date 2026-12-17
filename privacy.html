@@ -12,7 +12,7 @@
 <header>
   <p class="brand"><a href="/"><span>Pic</span><span class="my">My</span><span class="plate">Plate</span></a></p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 9 December 2026</p>
+  <p class="updated">Last updated: 17 December 2026</p>
 </header>
 
 <main>
@@ -171,7 +171,7 @@
   <li>No location data of any kind. (The app tailors food to a country &mdash; the one you choose, or, until you do, the one your phone's time zone or language setting suggests. It never reads GPS or network location.)</li>
   <li>No contacts, call logs, installed-app lists, or any of your phone's own messages. (The app has its own family chat — that is described in section 7 — but it cannot see your SMS or any other messaging app.)</li>
   <li>No advertising identifier, and no advertising or tracking SDKs are present in the app.</li>
-  <li>No usage analytics. The app sends no analytics events or usage statistics of any kind. The only diagnostic data it sends is the crash reports described in section 12.</li>
+  <li>No usage analytics. The app sends no analytics events and no statistics about how you use it. The only diagnostic data it sends is the crash reports described in section 12. One count is kept that is not about you: when a meal plan shows a dish we have no photo for, the app adds one to a tally of that dish's name, the plan's country and the meal it was for, at most once a day for each dish, so we know which food photos to add next. The tally holds no account, device or other identifier.</li>
 </ul>
 
 <h2>3. Your account</h2>
@@ -192,7 +192,7 @@
 <p>The same caution as above applies, for the same reason: once a dish name reaches an AI provider it is governed by that provider's terms, not ours. If you would rather this did not happen, do not open the AI Insights screen — it is the only place that sends this list.</p>
 
 <h3>Text you type, meal plans and recipes</h3>
-<p>Photos and dish names are not the only things that reach the provider. Any <strong>text you type</strong> that asks the app to look something up goes the same way: the food description you write instead of scanning, and the dish name you ask for nutrition on. It is sent to answer that request, and the answer comes straight back to you. As with a photograph, do not type anything into those boxes that you would not want a third party to read.</p>
+<p>Photos and dish names are not the only things that reach the provider. Any <strong>text you type</strong> that asks the app to look something up goes the same way: the food description you write instead of scanning, and the dish name you ask for nutrition on. It is sent to answer that request, and the answer comes straight back to you. So that the same words give the same numbers on every phone, our server keeps the answer to a meal description for 30 days and gives that same answer to anyone who types exactly those words in that time. It keeps only the answer &mdash; what anyone typing those words would be shown &mdash; with nothing about who typed them. As with a photograph, do not type anything into those boxes that you would not want a third party to read.</p>
 <p>When you generate a <strong>meal plan</strong>, the request carries what the plan has to fit: your goal, your calorie, protein, carbohydrate and fat targets, your <strong>current and target weight</strong>, your dietary preference (in a family, the strictest one in the group), your country, the ingredients you entered if you asked to cook from what you have, and the names of dishes recent plans used so they are not repeated. A <strong>recipe</strong> request carries the dish, your dietary preference, goal and country, and the calories and protein it should come to. Neither carries your name, your email or your account id.</p>
 <p>A dish you ask nutrition for may first be looked up in the <strong>USDA FoodData Central</strong> database. A dish's name may be used to find a stock photo on <strong>Pexels</strong> or <strong>Unsplash</strong> (through our server) or on <strong>TheMealDB</strong> (asked directly by your phone); the picture is then loaded from that service.</p>
 
@@ -295,7 +295,7 @@ sent to an AI provider.</p>
 <p>We may also disclose data where required by law.</p>
 
 <h2>11. How long we keep it</h2>
-<p>Data linked to your account is kept until you delete it or delete your account. Deleting your account removes your account, your logged meals and their photos, weights and notes, progress photos, profile, goals, custom foods, your family profile photo, your family messages, your shared daily numbers, reactions you left and reactions on your day, reports you filed, people you blocked, your nutrition corrections, your AI usage counts, your crash reports and your subscription record (section 8). Backups may retain copies for up to 30 days before being overwritten.</p>
+<p>Data linked to your account is kept until you delete it or delete your account. Deleting your account removes your account, your logged meals and their photos, weights and notes, progress photos, profile, goals, custom foods, your family profile photo, your family messages, your shared daily numbers, reactions you left and reactions on your day, reports you filed, people you blocked, your nutrition corrections, your AI usage counts, your crash reports and your subscription record (section 8). A product you added to the barcode book (section 10) stays there for other readers, with nothing linking it to you once your account is deleted. Backups may retain copies for up to 30 days before being overwritten.</p>
 <p>We never keep a <strong>voice clip</strong>: it is deleted from your phone once sent, and our server does not store it at all, so there is nothing of it to delete. (What OpenAI may keep is in section 4.)</p>
 <p>A meal you delete stays in <strong>Recently deleted</strong> on your phone for 30 days so you can restore it. It leaves our server at the next sync, and only its random id is kept so your other devices know it was deleted. The photo file of a deleted meal or progress photo stays in your private storage folder until you delete your account.</p>
 <p><strong>Family messages are deleted 90 days after they are sent</strong>, regardless of whether the account still exists. Reports are kept for as long as we need them to act on the account they concern, including a copy of a message someone else reported. Crash reports are kept until you delete your account. The hashed device identifier is not stored against your account and is kept so the scan count cannot be reset by reinstalling.</p>
